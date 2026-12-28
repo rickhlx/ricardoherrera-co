@@ -38,7 +38,7 @@
   "name": "Ricardo Herrera",
   "url": "https://ricardoherrera.co/",
   "image": "https://ricardoherrera.co/og.png",
-  "jobTitle": "Systems Engineer",
+  "jobTitle": "Engineering Manager",
   "email": "mailto:ricardo@ricardoherrera.co",
   "worksFor": [{ "@type": "Organization", "name": "Radar", "url": "https://radar.com/" }, { "@type": "Organization", "name": "Glamer" }],
   "sameAs": ["https://www.linkedin.com/in/ricardohe/", "https://x.com/rickhlx", "https://github.com/rickhlx"],
@@ -557,7 +557,7 @@ body[data-boot] .ctrl .hint { display: none; }
 
 <section class="hero" id="hero" aria-label="Introduction">
   <h1>Ricardo<br>Herrera</h1>
-  <p class="lead"><strong>Systems engineer. Senior SRE at Radar.</strong> <span>I build infrastructure that stays up and stays boring. Lately that includes the harnesses AI agents run on, at scale.</span></p>
+  <p class="lead"><strong>Engineering manager at Radar.</strong> <span>I build infrastructure that stays up and stays boring. Lately that includes the harnesses AI agents run on, at scale.</span></p>
   <div class="acts"><a class="solid" href="#work">See the work<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a><a href="#contact">Get in touch</a></div>
 </section>
 
@@ -655,7 +655,7 @@ body[data-boot] .ctrl .hint { display: none; }
           <h3>General notes</h3>
           <ol>
             <li>Site reliability engineer with 10+ years in infrastructure, from a colo rack of ESXi hosts to multi-cluster Kubernetes on AWS.</li>
-            <li>Now: senior SRE at Radar since January 2026, building agent workflows at scale: harnesses, skills, MCP tools and evals, so agents can triage, investigate and ship alongside engineers. Also co-founder of Glamer.</li>
+            <li>Now: engineering manager at Radar since December 2026. Joined that January as a senior SRE, building agent workflows at scale: harnesses, skills, MCP tools and evals, so agents can triage, investigate and ship alongside engineers. Also co-founder of Glamer.</li>
             <li>Everything in Git. Self-service over tickets, SLOs over gut feel, runbooks that run themselves, now with an agent at the keyboard. Mostly Go, Terraform and FluxCD.</li>
             <li>Off duty: street photography on a Fujifilm X100F, mostly at night. See fig. 2-C, or <a href="#viewfinder">look through the loupe</a> at the contact sheet beside the keyboard.</li>
             <li>All dimensions in millimetres. Do not scale from drawing.</li>
@@ -1737,7 +1737,8 @@ gl.domElement.addEventListener("pointerup", (e) => {
 // ---------- the terminal
 const termOut = $("termOut"), termIn = $("termIn");
 const LOG = [
-  { sha: "c4e1b7a", date: "2026.01", end: "now", ref: "HEAD -> main", msg: "senior SRE @ Radar", body: "Site reliability for Radar, the location platform.\nBuilding agent workflows at scale: harnesses, skills,\nMCP tools and evals for agents doing production work.\nJoined January 2026." },
+  { sha: "d81f3c6", date: "2026.12", end: "now", ref: "HEAD -> main", msg: "engineering manager @ Radar", body: "Engineering manager at Radar, the location platform.\nPromoted from senior SRE in December 2026." },
+  { sha: "c4e1b7a", date: "2026.01", end: "2026.12", msg: "senior SRE @ Radar", body: "Site reliability for Radar, the location platform.\nBuilt agent workflows at scale: harnesses, skills,\nMCP tools and evals for agents doing production work.\nJoined January 2026." },
   { sha: "f2c71a0", date: "2024", end: "now", ref: "glamer", msg: "co-founder, infra lead @ Glamer", body: "Peer-to-peer marketplace, built from zero to launch.\nNext.js and a Go REST API on PostgreSQL and Redis.\nShips on Railway through GitHub Actions." },
   { sha: "9e4b1d7", date: "2022.04", end: "2025.12", msg: "senior SRE (contract) @ G&G Outfitters", body: "Moved production from Expedient to AWS EKS; infra cost down 60%+.\nKarpenter on spot, FluxCD GitOps, 99.99% uptime through 5x traffic.\nMongoDB to Atlas with a zero-downtime cutover." },
   { sha: "a3f9c21", date: "2018.09", end: "2025.12", msg: "senior SRE @ Watchtower", body: "Multi-tenant Kubernetes: 10 clusters, 140 nodes, Cluster API, 99.99%.\nPrometheus, Grafana, Loki and Thanos with 5-year retention.\nTerraform + Ansible took VM provisioning from weeks to under an hour.\nTech lead for infra modernization since 2020; MTTR down 30%." },
@@ -1948,7 +1949,7 @@ function exec(raw) {
     case "cat": {
       const f = arg.replace(/^\.\//, "");
       const m = f.match(/^writing\/(\d+)$/);
-      if (f === "about.txt") { out("Site reliability engineer, 10+ years in infrastructure."); out("Now: senior SRE at Radar (since January 2026), building agent workflows at scale."); out("Harnesses, skills, MCP tools, evals. Co-founder of Glamer."); out("Go, Terraform, FluxCD. Self-service over tickets."); }
+      if (f === "about.txt") { out("Site reliability engineer, 10+ years in infrastructure."); out("Now: engineering manager at Radar (since December 2026)."); out("Before that, senior SRE there: agent harnesses, skills, MCP tools, evals. Co-founder of Glamer."); out("Go, Terraform, FluxCD. Self-service over tickets."); }
       else if (LOCKED[f] && !LOCKED[f].open) { out({ cls: "err", text: `cat: ${f}: permission denied (locked)` }); out(["try ", { run: `unlock ${f}`, text: `unlock ${f}` }]); }
       else if (f === "do-not-open.txt") printLog();
       else if (f === "contact.txt") { out(["email     ", { href: "mailto:ricardo@ricardoherrera.co", text: "ricardo@ricardoherrera.co" }]); out(["linkedin  ", { href: "https://www.linkedin.com/in/ricardohe/", text: "linkedin.com/in/ricardohe" }]); out(["x         ", { href: "https://x.com/rickhlx", text: "x.com/rickhlx" }]); out(["github    ", { href: "https://github.com/rickhlx", text: "github.com/rickhlx" }]); out(["resume    ", { href: "resume.pdf", text: "resume.pdf" }]); }

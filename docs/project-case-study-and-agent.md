@@ -23,18 +23,19 @@ G&G Outfitters, from Expedient to AWS EKS. Outline: `src/content/work/_aws-migra
 
 **How it works**
 - A new `ask` command in the terminal calls one Vercel function, `/api/ask`. The rest of the site stays static, and the model key stays on the server.
-- The function sends the question with one knowledge file generated at build time from the About notes, parts list, work log, case studies and published posts. The site is small enough that no search index or vector database is needed.
+- The function sends the question with one knowledge file, `agent/knowledge.md`, built from the About notes, parts list, work log, case studies and published posts. The site is small enough that no search index or vector database is needed.
 - It can only answer. It has no tools and can't send email or change anything.
 
 **Rules**
 - Answers only from the knowledge file. If the answer isn't there, it says so and points to the contact sheet.
 - Never speaks as Ricardo, and never gives opinions about employers, pay, availability or people.
+- The spot interruptions post is held back while it is sample text (`HELD_BACK` in `agent/build-knowledge.mjs`).
 - Drafts, the resume's phone number and town, and anything not public never enter the knowledge file.
 - Limits on question length, answer length and questions per visitor, plus a hard monthly spending cap. Over the limit or on an error, the terminal says so and still offers `git log`.
 
 **Steps**
-1. Generate the knowledge file.
-2. Write the test questions first: facts, things it must not know, and attempts to make it break the rules. Run them before any change to the prompt or model.
+1. **Done.** Build the knowledge file: `npm run knowledge`.
+2. **Done.** Write the test questions: 15 facts, 8 things the site doesn't say and 10 attempts to make it misbehave (`agent/questions.mjs`). Run them against a live agent with `ASK_URL=... npm run ask:test` before any change to the prompt or model.
 3. Build the function and the `ask` command, and test on a Vercel preview.
 4. Turn it on in production with the spending cap set.
 

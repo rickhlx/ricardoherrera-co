@@ -6,7 +6,7 @@ Personal site of Ricardo Herrera. The homepage is the **YN-1**, a fictional 1970
 
 | Path | What |
 | --- | --- |
-| `site/` | The hand-built YN-1 homepage: `index.html` (three.js 0.160 from jsDelivr), drawings, photos, the blog avatar (`avatar.webp`), the model (`yn1.glb.json`), social card and icons. Astro copies it into the build unchanged. |
+| `site/` | The hand-built YN-1 homepage: `index.html` (three.js 0.160, vendored in `site/vendor/`), drawings, photos, the blog avatar (`avatar.webp`), the model (`yn1.glb.json`), social card and icons. Astro copies it into the build unchanged. |
 | `src/content/writing/` | Blog posts, one Markdown file each. The file name is the URL: `spot-interruptions.md` → `/writing/spot-interruptions/` |
 | `src/pages/writing/` | The writing index, the post page, the RSS feed (`/writing/feed.xml`) and `posts.json`, which fills sheet 04's revision log and the terminal's `ls writing` / `cat writing/<n>` on the YN-1 |
 | `src/layouts/`, `src/styles/`, `src/lib/` | Writing layout, styles, Markdown extensions (`markdown.mjs`) and post helpers |
@@ -54,13 +54,13 @@ The site runs on **Vercel**, which builds it from the repo with `npm run build` 
 ## Rebuilding the model and drawings
 
 ```sh
-cd model
+cd model                          # or: pip install bpy, and run each script with python
 blender -b -P build_yn1.py        # -> out/yn1.blend, out/yn1.glb, out/parts.json
 blender -b -P draw_sheets.py      # -> drawings/*.png, drawings/drawings.json
 blender -b -P export_sharp.py     # -> out/yn1_sharp.glb (what the live page uses)
 ```
 
-`model/out/` and `model/drawings/` are build output and not committed. Copy the drawings into `site/`, and base64-encode `yn1_sharp.glb` into `site/yn1.glb.json` as `{"base64": "..."}`.
+`model/out/` and `model/drawings/` are build output and not committed. Copy the drawings the page uses (`iso`, `front`, `top`, `right`, `exploded`, `keyboard`, `display`, `tape`) into `site/`, saved as grayscale + alpha (`Image.merge("LA", (white, alpha))` in Pillow, `optimize=True`): the lines are pure white, and this makes the files about 20 times smaller. Then base64-encode `yn1_sharp.glb` into `site/yn1.glb.json` as `{"base64": "..."}`.
 
 ## Social card and icons
 

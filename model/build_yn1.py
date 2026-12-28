@@ -12,7 +12,7 @@ Every part is an Empty (the part root) with mesh children; the root carries
 custom properties that export as glTF extras.
 """
 import bpy, math, json, os, sys
-from mathutils import Vector
+from mathutils import Euler, Vector
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
 os.makedirs(OUT, exist_ok=True)
@@ -193,12 +193,37 @@ box("tape_eject", (0.014, 0.006, 0.01), (0.238, -0.1, 0.132), M("orange"), tape,
 kb = part("keyboard", "Keyboard", "Contact", "Item 6", (0, -0.22, 0.05), (0.0, -0.36, 0.06))
 tilt = (math.radians(4), 0, 0)
 box("kb_base", (0.50, 0.17, 0.035), (0, -0.37, 0.0175), M("beige"), kb, 0.008, tilt)
-key = box("keys", (0.026, 0.026, 0.014), (-0.21, -0.43, 0.04), M("key"), None, 0.003, tilt)
-arr = key.modifiers.new("Row", "ARRAY"); arr.count = 14; arr.relative_offset_displace = (1.23, 0, 0)
-arr2 = key.modifiers.new("Col", "ARRAY"); arr2.count = 4; arr2.relative_offset_displace = (0, 1.23, 0)
-key.modifiers.move(2, 0); key.modifiers.move(2, 0)  # arrays before bevel
-parent_keep(key, kb)
-box("key_return", (0.05, 0.026, 0.014), (0.215, -0.39, 0.042), M("orange"), kb, 0.003, tilt)
+# Five staggered rows on a 32.5 mm pitch, 14 units wide, front row first. Widths are in key units;
+# "R" marks the return key, a separate object so it can be redlined.
+KEY_U, KEY_ROW, KEY_GAP = 0.0325, 0.031, 0.0055
+KEY_ROWS = [
+    [1.25, 1.25, 1.25, 6.25, 1.25, 1.25, 1.5],
+    [2.25] + [1] * 10 + [1.75],
+    [1.75] + [1] * 10 + ["R"],
+    [1.5] + [1] * 11 + [1.5],
+    [1] * 14,
+]
+tilt_m = Euler(tilt).to_matrix()
+keys = []
+for r, row in enumerate(KEY_ROWS):
+    x = -7 * KEY_U
+    for w in row:
+        ret = w == "R"
+        w = (2.25 if ret else w) * KEY_U
+        at = Vector((0, -0.37, 0.0175)) + tilt_m @ Vector((x + w / 2, (r - 2) * KEY_ROW, 0.0245))
+        size = (w - KEY_GAP, KEY_ROW - KEY_GAP, 0.014)
+        k = box("key_return" if ret else "keys", size, at, M("orange" if ret else "key"), None, 0.003, tilt)
+        if ret:
+            parent_keep(k, kb)
+        else:
+            keys.append(k)
+        x += w
+bpy.ops.object.select_all(action="DESELECT")
+for k in keys:
+    k.select_set(True)
+bpy.context.view_layer.objects.active = keys[0]
+bpy.ops.object.join()
+parent_keep(keys[0], kb)
 
 # ---------------------------------------------------------------- floor (render only)
 bpy.ops.mesh.primitive_plane_add(size=6, location=(0, 0, -0.012))

@@ -66,7 +66,7 @@ const jsonLd = {
   tags={d.tags}
   jsonLd={jsonLd}
 >
-  <div class="post wrap">
+  <div class="post wrap gutter">
     <div class="post-grid">
       {toc.length >= 3 && (
         <aside class="rail">
@@ -78,7 +78,7 @@ const jsonLd = {
       )}
       <div class="main">
         <div class="toolbar">
-          <a class="back" href={url("writing/")}>← All writing</a>
+          <a class="back" href={url("writing/")}><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 8H3M7 3.5 2.5 8 7 12.5"/></svg>All writing</a>
           <div class="tools" role="group" aria-label="Text size">
             <button type="button" class="btn size-btn" data-size="-" aria-label="Smaller text">A−</button>
             <button type="button" class="btn size-btn" data-size="+" aria-label="Larger text">A+</button>
@@ -175,14 +175,13 @@ const jsonLd = {
     // Text size, remembered per reader.
     const SIZES = [0.92, 1, 1.08, 1.17];
     let i = 1;
-    try { const v = Number(localStorage.getItem("reader-size")); if (v >= 0 && v < SIZES.length) i = v; } catch {}
+    try { const saved = localStorage.getItem("reader-size"), v = Number(saved); if (saved !== null && v >= 0 && v < SIZES.length) i = v; } catch {}
     const sizeBtns = [...document.querySelectorAll<HTMLButtonElement>("[data-size]")];
     function applySize() {
       document.documentElement.style.setProperty("--step", String(SIZES[i]));
-      try { localStorage.setItem("reader-size", String(i)); } catch {}
       sizeBtns.forEach((b) => (b.disabled = (b.dataset.size === "-" && i === 0) || (b.dataset.size === "+" && i === SIZES.length - 1)));
     }
-    sizeBtns.forEach((b) => b.addEventListener("click", () => { i = Math.max(0, Math.min(SIZES.length - 1, i + (b.dataset.size === "+" ? 1 : -1))); applySize(); }));
+    sizeBtns.forEach((b) => b.addEventListener("click", () => { i = Math.max(0, Math.min(SIZES.length - 1, i + (b.dataset.size === "+" ? 1 : -1))); applySize(); try { localStorage.setItem("reader-size", String(i)); } catch {} }));
     applySize();
 
     // Copy buttons on code blocks.

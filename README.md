@@ -14,6 +14,7 @@ Personal site of Ricardo Herrera. The homepage is the **YN-1**, a fictional 1970
 | `make_assets.py` | Builds `site/og.png` and the favicon set |
 | `fonts/` | Fonts for `make_assets.py` (OFL) |
 | `site/fonts/dmvendor.css` | Dank Mono for the terminal and for code in blog posts, the vendor's obfuscated web build (Ricardo's personal license). Don't commit the raw `.woff2`/`.otf` files; the EULA forbids redistribution, and `.gitignore` blocks them |
+| `agent/` | What the planned terminal agent may know (`knowledge.md`, generated) and the questions it has to pass. See [the plan](docs/project-case-study-and-agent.md) |
 | `docs/` | Design direction and research notes |
 
 The site is built with [Astro](https://astro.build) 7 (Node 22.23 or later).
@@ -25,6 +26,15 @@ npm install
 npm run dev        # http://localhost:4321/ (homepage) and /writing/ ; drafts are shown
 npm run build      # static site in dist/
 npm run preview    # serve dist/
+```
+
+## Terminal agent (not live yet)
+
+After changing the homepage's text, or publishing or editing a post, rebuild what the agent knows and check it:
+
+```sh
+npm run knowledge  # -> agent/knowledge.md
+npm test           # up to date, nothing private in it, every test question still answerable
 ```
 
 ## Writing a post
